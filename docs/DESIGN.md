@@ -50,4 +50,4 @@ Alvo WCAG 2.2 AA; foco visível; contraste; rótulos; aria apenas quando necess�
 Dashboard, Explorar vagas, Minhas buscas, Vagas salvas, Candidaturas, Currículos, Meu perfil, Configurações, Login/Onboarding. Conteúdo fictício apenas em protótipos, nunca em produção.
 
 ## 11. Assets
-Guardar futuras versões em `apps/web/public/brand/`; SVGs otimizados e exportações 16/32/64/192/512 px; validar monocromia, padding óptico e favicon. Referência: mockups fornecidos na conversa; não incluídos como SVGs neste pacote.
+Guardar futuras versões em `apps/web/public/brand/`; SVGs otimizados e exportações 16/32/64/192/512 px; validar monocromia, padding óptico e favicon. Referência atual em `../assets/` (logos vetorizados em SVG a partir dos PNGs originais, com cores encaixadas na paleta de §3; rasters em WebP; guia de marca, mockups e telas), inventariada em `../assets/README.md`. Os SVGs ainda não passaram pela auditoria desta seção: tratá-los como provisórios até isso.
