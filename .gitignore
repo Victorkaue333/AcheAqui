@@ -1,0 +1,23 @@
+# graphify — artefatos locais da máquina e temporários do pipeline.
+# graph.json, graph.html, graph.svg, GRAPH_REPORT.md, cost.json, manifest e labels são versionados.
+graphify/.graphify_python
+graphify/.graphify_root
+graphify/.graphify_detect.json
+graphify/.graphify_extract.json
+graphify/.graphify_ast.json
+graphify/.graphify_semantic.json
+graphify/.graphify_semantic_new.json
+graphify/.graphify_analysis.json
+graphify/.graphify_cached.json
+graphify/.graphify_uncached.txt
+graphify/.graphify_partial.txt
+graphify/.graphify_chunk_*.json
+graphify/.needs_update
+graphify/.cloud-cta-shown
+graphify/cache/
+graphify/memory/
+
+# Sistema operacional
+.DS_Store
+Thumbs.db
+desktop.ini

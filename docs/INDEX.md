@@ -30,6 +30,8 @@ docs/
 - **Operação:** [`DEPLOY.md`](DEPLOY.md), [`ENVIRONMENT.md`](ENVIRONMENT.md), [`Security-Guide.md`](Security-Guide.md), [`../SECURITY.md`](../SECURITY.md).
 - **Histórico:** [`CHANGELOG.md`](CHANGELOG.md).
 - **Agentes:** [`../CLAUDE.md`](../CLAUDE.md), [`AGENTS.md`](AGENTS.md).
+- **Mapa do projeto:** [`../graphify/GRAPH_REPORT.md`](../graphify/GRAPH_REPORT.md) (grafo de conhecimento gerado pelo Graphify; `graph.html` interativo e `graph.svg` na mesma pasta; consultar antes de alterar, atualizar depois).
+- **Identidade visual:** [`../assets/README.md`](../assets/README.md).
 
 ## Status
 Tudo neste pacote é **especificação inicial**; o status de implementação deve ser atualizado somente com evidência de código/testes.

@@ -1,0 +1,8 @@
+# Fora do grafo de conhecimento (graphify). Sintaxe de .gitignore.
+# Imagens de marca, mockup e telas: o valor do grafo está nas ligações entre
+# documentos; cada imagem custaria um subagente de visão. assets/README.md entra.
+assets/**/*.webp
+assets/**/*.svg
+assets/**/*.png
+# Saída do próprio graphify (GRAPHIFY_OUT=graphify) nunca é corpus.
+graphify/

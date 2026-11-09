@@ -1,0 +1,128 @@
+{
+  "CLAUDE.md": {
+    "mtime": 1794253972.7374237,
+    "seen": 1794256703.8083174,
+    "ast_hash": "e2862fe5e204904ca4d8168d89af107e",
+    "semantic_hash": "e2862fe5e204904ca4d8168d89af107e"
+  },
+  "LICENSE-NOTE.md": {
+    "mtime": 1794262530.0,
+    "seen": 1794256703.8083174,
+    "ast_hash": "645e589cef4b2ccde6da595f443313b2",
+    "semantic_hash": "645e589cef4b2ccde6da595f443313b2"
+  },
+  "PROJECT_CONTEXT.md": {
+    "mtime": 1794262530.0,
+    "seen": 1794256703.8083174,
+    "ast_hash": "ce87689c13e61e0ff0c5cdf4367c830b",
+    "semantic_hash": "ce87689c13e61e0ff0c5cdf4367c830b"
+  },
+  "README.md": {
+    "mtime": 1794255024.2194462,
+    "seen": 1794256703.8083174,
+    "ast_hash": "33de5bce58d1fd837afc0d281020a4c4",
+    "semantic_hash": "33de5bce58d1fd837afc0d281020a4c4"
+  },
+  "SECURITY.md": {
+    "mtime": 1794262530.0,
+    "seen": 1794256703.8093174,
+    "ast_hash": "feb8e06acdd295689b46350dccfe330d",
+    "semantic_hash": "feb8e06acdd295689b46350dccfe330d"
+  },
+  "assets/README.md": {
+    "mtime": 1794253971.3429184,
+    "seen": 1794256703.8093174,
+    "ast_hash": "f3291e341622a7c602773d353636c95e",
+    "semantic_hash": "f3291e341622a7c602773d353636c95e"
+  },
+  "docs/AGENTS.md": {
+    "mtime": 1794262530.0,
+    "seen": 1794256703.8093174,
+    "ast_hash": "57cf83901865b9df98b962b63d6aff90",
+    "semantic_hash": "57cf83901865b9df98b962b63d6aff90"
+  },
+  "docs/API.md": {
+    "mtime": 1794262530.0,
+    "seen": 1794256703.8093174,
+    "ast_hash": "a67ee28592a338589db4d031884e567b",
+    "semantic_hash": "a67ee28592a338589db4d031884e567b"
+  },
+  "docs/ARCHITECTURE.md": {
+    "mtime": 1794262530.0,
+    "seen": 1794256703.8093174,
+    "ast_hash": "1349c396381053a0970decc30f886099",
+    "semantic_hash": "1349c396381053a0970decc30f886099"
+  },
+  "docs/CHANGELOG.md": {
+    "mtime": 1794254773.8864338,
+    "seen": 1794256703.8093174,
+    "ast_hash": "caaa27c87d102dbe5a3e8144472bb12c",
+    "semantic_hash": "caaa27c87d102dbe5a3e8144472bb12c"
+  },
+  "docs/Code-Style.md": {
+    "mtime": 1794262530.0,
+    "seen": 1794256703.8093174,
+    "ast_hash": "84dad47fddf67d1af113ce749bfbe8c0",
+    "semantic_hash": "84dad47fddf67d1af113ce749bfbe8c0"
+  },
+  "docs/DATABASE.md": {
+    "mtime": 1794262530.0,
+    "seen": 1794256703.8093174,
+    "ast_hash": "7b75fc4a73e200a7ada5dcd0d6d5d6da",
+    "semantic_hash": "7b75fc4a73e200a7ada5dcd0d6d5d6da"
+  },
+  "docs/DECISIONS.md": {
+    "mtime": 1794262530.0,
+    "seen": 1794256703.8093174,
+    "ast_hash": "72bd5111030135253df809b650426cbb",
+    "semantic_hash": "72bd5111030135253df809b650426cbb"
+  },
+  "docs/DEPLOY.md": {
+    "mtime": 1794262530.0,
+    "seen": 1794256703.8093174,
+    "ast_hash": "841f16c63bb889265e25ea0f47165063",
+    "semantic_hash": "841f16c63bb889265e25ea0f47165063"
+  },
+  "docs/DESIGN.md": {
+    "mtime": 1794254773.8503323,
+    "seen": 1794256703.8093174,
+    "ast_hash": "32e171fb364e85a8386aa720fd362b43",
+    "semantic_hash": "32e171fb364e85a8386aa720fd362b43"
+  },
+  "docs/ENVIRONMENT.md": {
+    "mtime": 1794262530.0,
+    "seen": 1794256703.8093174,
+    "ast_hash": "df9bb43b028c8aa1ac82c6b375d2e4a3",
+    "semantic_hash": "df9bb43b028c8aa1ac82c6b375d2e4a3"
+  },
+  "docs/INDEX.md": {
+    "mtime": 1794254773.851368,
+    "seen": 1794256703.8093174,
+    "ast_hash": "ea39861c05151169c48313b547f0c528",
+    "semantic_hash": "ea39861c05151169c48313b547f0c528"
+  },
+  "docs/PRD.md": {
+    "mtime": 1794262530.0,
+    "seen": 1794256703.8093174,
+    "ast_hash": "4c56dce8e1ca771e9617ac4bd0ec2401",
+    "semantic_hash": "4c56dce8e1ca771e9617ac4bd0ec2401"
+  },
+  "docs/Security-Guide.md": {
+    "mtime": 1794262530.0,
+    "seen": 1794256703.8093174,
+    "ast_hash": "5f11bb1069211e32625ea865e3ad7ad4",
+    "semantic_hash": "5f11bb1069211e32625ea865e3ad7ad4"
+  },
+  "docs/spec/spec-driven-development.md": {
+    "mtime": 1794262530.0,
+    "seen": 1794256703.8093174,
+    "ast_hash": "5f4a264223a20966181d45cfa95ba3b3",
+    "semantic_hash": "5f4a264223a20966181d45cfa95ba3b3"
+  },
+  "docs/templates/feature/README.md": {
+    "mtime": 1794262530.0,
+    "seen": 1794256703.8093174,
+    "ast_hash": "35a81207aa55db48816c0927022bb96c",
+    "semantic_hash": "35a81207aa55db48816c0927022bb96c"
+  }
+}
