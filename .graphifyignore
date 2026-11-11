@@ -6,3 +6,7 @@ assets/**/*.svg
 assets/**/*.png
 # Saída do próprio graphify (GRAPHIFY_OUT=graphify) nunca é corpus.
 graphify/
+
+# logotipos copiados para o frontend: imagens ficam fora do grafo (mesma regra de assets/)
+frontend/public/brand/**
+frontend/src/app/icon.svg

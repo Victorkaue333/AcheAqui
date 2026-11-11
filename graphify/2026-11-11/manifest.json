@@ -1,9 +1,9 @@
 {
   "CLAUDE.md": {
-    "mtime": 1794253972.7374237,
-    "seen": 1794256703.8083174,
-    "ast_hash": "e2862fe5e204904ca4d8168d89af107e",
-    "semantic_hash": "e2862fe5e204904ca4d8168d89af107e"
+    "mtime": 1794368738.4959614,
+    "seen": 1794369065.860599,
+    "ast_hash": "9890963495b7e2e67c8ff598b7f54614",
+    "semantic_hash": "9890963495b7e2e67c8ff598b7f54614"
   },
   "LICENSE-NOTE.md": {
     "mtime": 1794262530.0,
@@ -125,243 +125,279 @@
     "ast_hash": "35a81207aa55db48816c0927022bb96c",
     "semantic_hash": "35a81207aa55db48816c0927022bb96c"
   },
-  "backend/next-env.d.ts": {
-    "mtime": 1794268933.5471544,
-    "seen": 1794269971.8560596,
-    "ast_hash": "ba64ff7d54714a8f64db89b1003207d8",
-    "semantic_hash": ""
-  },
   "backend/next.config.mjs": {
     "mtime": 1794278712.0,
-    "seen": 1794269971.8560596,
+    "seen": 1794369065.860599,
     "ast_hash": "e0c047036bf2822c79f84d47c7cfce73",
-    "semantic_hash": ""
+    "semantic_hash": "e0c047036bf2822c79f84d47c7cfce73"
   },
   "backend/package.json": {
     "mtime": 1794278712.0,
-    "seen": 1794269971.8560596,
+    "seen": 1794369065.860599,
     "ast_hash": "7509fba1ef53ca8467c14b8b5204338c",
-    "semantic_hash": ""
+    "semantic_hash": "7509fba1ef53ca8467c14b8b5204338c"
   },
   "backend/src/app/api/ai/status/route.ts": {
     "mtime": 1794279174.0,
-    "seen": 1794269971.8560596,
+    "seen": 1794369065.860599,
     "ast_hash": "1875db21c6ac70a2ecb9b8d548356cfc",
-    "semantic_hash": ""
+    "semantic_hash": "1875db21c6ac70a2ecb9b8d548356cfc"
   },
   "backend/src/app/api/health/route.ts": {
     "mtime": 1794278712.0,
-    "seen": 1794269971.8560596,
+    "seen": 1794369065.860599,
     "ast_hash": "c66d95def16226a04a2674d2947150eb",
-    "semantic_hash": ""
+    "semantic_hash": "c66d95def16226a04a2674d2947150eb"
   },
   "backend/src/app/api/internal/ingest/route.ts": {
     "mtime": 1794279174.0,
-    "seen": 1794269971.8560596,
+    "seen": 1794369065.860599,
     "ast_hash": "72163b87cccae81de7bae6e2807491b3",
-    "semantic_hash": ""
+    "semantic_hash": "72163b87cccae81de7bae6e2807491b3"
   },
   "backend/src/app/api/internal/runs/route.ts": {
     "mtime": 1794279174.0,
-    "seen": 1794269971.8560596,
+    "seen": 1794369065.860599,
     "ast_hash": "c57d3bb4a1d2d8acb6a8d5bc4c13dd1f",
-    "semantic_hash": ""
+    "semantic_hash": "c57d3bb4a1d2d8acb6a8d5bc4c13dd1f"
   },
   "backend/src/app/api/jobs/route.ts": {
     "mtime": 1794278712.0,
-    "seen": 1794269971.8560596,
+    "seen": 1794369065.860599,
     "ast_hash": "c78548dce31b3ed849a933b0a0794dfb",
-    "semantic_hash": ""
+    "semantic_hash": "c78548dce31b3ed849a933b0a0794dfb"
   },
   "backend/src/app/api/matches/route.ts": {
     "mtime": 1794279174.0,
-    "seen": 1794269971.8560596,
+    "seen": 1794369065.860599,
     "ast_hash": "db2c72bc0e5881369c586a5d84f7d1a0",
-    "semantic_hash": ""
+    "semantic_hash": "db2c72bc0e5881369c586a5d84f7d1a0"
   },
   "backend/src/app/api/profile/route.ts": {
     "mtime": 1794278712.0,
-    "seen": 1794269971.8560596,
+    "seen": 1794369065.860599,
     "ast_hash": "7ea6dff45439ff9f4fa579878540cb47",
-    "semantic_hash": ""
+    "semantic_hash": "7ea6dff45439ff9f4fa579878540cb47"
   },
   "backend/src/app/api/resume-variants/route.ts": {
     "mtime": 1794279174.0,
-    "seen": 1794269971.8560596,
+    "seen": 1794369065.860599,
     "ast_hash": "5052bb161d56d0cb6382c8939f951e53",
-    "semantic_hash": ""
+    "semantic_hash": "5052bb161d56d0cb6382c8939f951e53"
   },
   "backend/src/app/api/searches/route.ts": {
     "mtime": 1794278712.0,
-    "seen": 1794269971.8560596,
+    "seen": 1794369065.860599,
     "ast_hash": "fed650ae1420a411978dd8f61e505342",
-    "semantic_hash": ""
+    "semantic_hash": "fed650ae1420a411978dd8f61e505342"
   },
   "backend/src/app/api/stats/route.ts": {
     "mtime": 1794278712.0,
-    "seen": 1794269971.8560596,
+    "seen": 1794369065.860599,
     "ast_hash": "83014370c87789a4555f9b05c1098a3b",
-    "semantic_hash": ""
+    "semantic_hash": "83014370c87789a4555f9b05c1098a3b"
   },
   "backend/src/app/layout.tsx": {
     "mtime": 1794278712.0,
-    "seen": 1794269971.8560596,
+    "seen": 1794369065.860599,
     "ast_hash": "52ea830851f2ee74ee9a0cc1070c2797",
-    "semantic_hash": ""
+    "semantic_hash": "52ea830851f2ee74ee9a0cc1070c2797"
   },
   "backend/src/app/page.tsx": {
     "mtime": 1794278712.0,
-    "seen": 1794269971.8560596,
+    "seen": 1794369065.860599,
     "ast_hash": "fab5f6b835353706dfa615ac4d44f9d7",
-    "semantic_hash": ""
+    "semantic_hash": "fab5f6b835353706dfa615ac4d44f9d7"
   },
   "backend/src/lib/db.ts": {
     "mtime": 1794278712.0,
-    "seen": 1794269971.8560596,
+    "seen": 1794369065.860599,
     "ast_hash": "d706b66118294ef361bc58a344894a91",
-    "semantic_hash": ""
+    "semantic_hash": "d706b66118294ef361bc58a344894a91"
   },
   "backend/src/lib/http.ts": {
     "mtime": 1794278712.0,
-    "seen": 1794269971.8560596,
+    "seen": 1794369065.860599,
     "ast_hash": "bb9bccdfc26aeb8e1f3e08b223ece771",
-    "semantic_hash": ""
+    "semantic_hash": "bb9bccdfc26aeb8e1f3e08b223ece771"
   },
   "backend/src/lib/matching.ts": {
-    "mtime": 1794279174.0,
-    "seen": 1794269971.8560596,
-    "ast_hash": "53ff62e60fb2927df5666a0d8d477e0e",
-    "semantic_hash": ""
+    "mtime": 1794368165.514006,
+    "seen": 1794369065.860599,
+    "ast_hash": "1d734b7afcc3dab03436859cf8763afc",
+    "semantic_hash": "1d734b7afcc3dab03436859cf8763afc"
   },
   "backend/tsconfig.json": {
     "mtime": 1794278712.0,
-    "seen": 1794269971.8560596,
+    "seen": 1794369065.860599,
     "ast_hash": "3c449c715fd16768f9efdd1b54e22ca5",
-    "semantic_hash": ""
-  },
-  "docker-compose.override.yml": {
-    "mtime": 1794269881.7135043,
-    "seen": 1794269971.8560596,
-    "ast_hash": "c9bd2da82143d1b35feb327ed0536fbe",
-    "semantic_hash": ""
-  },
-  "docker-compose.yml": {
-    "mtime": 1794278772.0,
-    "seen": 1794269971.8560596,
-    "ast_hash": "e22fcd4051176a0a8cec0f0f3f5d66c0",
-    "semantic_hash": ""
-  },
-  "frontend/next-env.d.ts": {
-    "mtime": 1794268892.4091945,
-    "seen": 1794269971.8560596,
-    "ast_hash": "ba64ff7d54714a8f64db89b1003207d8",
-    "semantic_hash": ""
+    "semantic_hash": "3c449c715fd16768f9efdd1b54e22ca5"
   },
   "frontend/next.config.mjs": {
     "mtime": 1794278712.0,
-    "seen": 1794269971.8560596,
+    "seen": 1794369065.860599,
     "ast_hash": "e0c047036bf2822c79f84d47c7cfce73",
-    "semantic_hash": ""
+    "semantic_hash": "e0c047036bf2822c79f84d47c7cfce73"
   },
   "frontend/package.json": {
     "mtime": 1794278712.0,
-    "seen": 1794269971.8560596,
+    "seen": 1794369065.860599,
     "ast_hash": "02c516b278bb21ee37036f7b9b0082fa",
-    "semantic_hash": ""
+    "semantic_hash": "02c516b278bb21ee37036f7b9b0082fa"
   },
   "frontend/postcss.config.mjs": {
     "mtime": 1794278712.0,
-    "seen": 1794269971.8560596,
+    "seen": 1794369065.860599,
     "ast_hash": "222a79a9879c7cd4d9980533b7639465",
-    "semantic_hash": ""
+    "semantic_hash": "222a79a9879c7cd4d9980533b7639465"
   },
   "frontend/src/app/api/proxy/[...path]/route.ts": {
     "mtime": 1794278748.0,
-    "seen": 1794269971.8560596,
+    "seen": 1794369065.860599,
     "ast_hash": "5b2c7e5c8a5935c550be45ce72790f2b",
-    "semantic_hash": ""
+    "semantic_hash": "5b2c7e5c8a5935c550be45ce72790f2b"
   },
   "frontend/src/app/buscas/page.tsx": {
     "mtime": 1794278748.0,
-    "seen": 1794269971.8560596,
+    "seen": 1794369065.860599,
     "ast_hash": "483c948c5dedb207e014a190697e0335",
-    "semantic_hash": ""
+    "semantic_hash": "483c948c5dedb207e014a190697e0335"
   },
   "frontend/src/app/dashboard/page.tsx": {
     "mtime": 1794278748.0,
-    "seen": 1794269971.8560596,
+    "seen": 1794369065.860599,
     "ast_hash": "d766a7d4fd0c9cea7ffb8b0489b11cca",
-    "semantic_hash": ""
+    "semantic_hash": "d766a7d4fd0c9cea7ffb8b0489b11cca"
   },
   "frontend/src/app/layout.tsx": {
     "mtime": 1794278748.0,
-    "seen": 1794269971.8560596,
+    "seen": 1794369065.860599,
     "ast_hash": "91c70e8733cc90c67f71ff4ba5ce1163",
-    "semantic_hash": ""
+    "semantic_hash": "91c70e8733cc90c67f71ff4ba5ce1163"
   },
   "frontend/src/app/page.tsx": {
     "mtime": 1794278748.0,
-    "seen": 1794269971.8560596,
+    "seen": 1794369065.860599,
     "ast_hash": "2a06e3c3e2959c73826a4b78dc8ec746",
-    "semantic_hash": ""
+    "semantic_hash": "2a06e3c3e2959c73826a4b78dc8ec746"
   },
   "frontend/src/app/perfil/page.tsx": {
     "mtime": 1794278748.0,
-    "seen": 1794269971.8560596,
+    "seen": 1794369065.860599,
     "ast_hash": "2297c5513e3b1203f2630a7465d2e8b1",
-    "semantic_hash": ""
+    "semantic_hash": "2297c5513e3b1203f2630a7465d2e8b1"
   },
   "frontend/src/app/vagas/page.tsx": {
     "mtime": 1794278748.0,
-    "seen": 1794269971.8560596,
+    "seen": 1794369065.860599,
     "ast_hash": "bf67a42e1fb160c7bf1137e1bf9b6a93",
-    "semantic_hash": ""
+    "semantic_hash": "bf67a42e1fb160c7bf1137e1bf9b6a93"
   },
   "frontend/src/components/shell.tsx": {
-    "mtime": 1794278748.0,
-    "seen": 1794269971.8560596,
-    "ast_hash": "b0ec49e55b550c375307afb8468ba626",
+    "mtime": 1794369363.893958,
+    "seen": 1794369380.6987677,
+    "ast_hash": "816f5dc10afdfb3284b0afe3746d2d85",
     "semantic_hash": ""
   },
   "frontend/src/lib/api.ts": {
     "mtime": 1794278748.0,
-    "seen": 1794269971.8560596,
+    "seen": 1794369065.860599,
     "ast_hash": "d275ed2843ab47f814f17f1365d352c8",
-    "semantic_hash": ""
+    "semantic_hash": "d275ed2843ab47f814f17f1365d352c8"
   },
   "frontend/tailwind.config.ts": {
     "mtime": 1794278712.0,
-    "seen": 1794269971.8560596,
+    "seen": 1794369065.860599,
     "ast_hash": "6a5170d583d584f6f0e94177065d0b47",
-    "semantic_hash": ""
+    "semantic_hash": "6a5170d583d584f6f0e94177065d0b47"
   },
   "frontend/tsconfig.json": {
     "mtime": 1794278712.0,
-    "seen": 1794269971.8560596,
+    "seen": 1794369065.860599,
     "ast_hash": "3c449c715fd16768f9efdd1b54e22ca5",
-    "semantic_hash": ""
+    "semantic_hash": "3c449c715fd16768f9efdd1b54e22ca5"
   },
   "package.json": {
-    "mtime": 1794278712.0,
-    "seen": 1794269971.8560596,
-    "ast_hash": "61d05ea156ba4d94690f319b9f09bd8e",
-    "semantic_hash": ""
+    "mtime": 1794368739.3587613,
+    "seen": 1794369065.860599,
+    "ast_hash": "e739f7913f496687efd6f6d3c8997623",
+    "semantic_hash": "e739f7913f496687efd6f6d3c8997623"
   },
   "python/worker.py": {
     "mtime": 1794269680.5760562,
-    "seen": 1794269971.8560596,
+    "seen": 1794369065.860599,
     "ast_hash": "431161650cb51b149b8414ddce91b36d",
-    "semantic_hash": ""
+    "semantic_hash": "431161650cb51b149b8414ddce91b36d"
   },
   "python/requirements.txt": {
     "mtime": 1794279174.0,
-    "seen": 1794269971.8615162,
+    "seen": 1794369065.860599,
     "ast_hash": "b9ae4fd5d9c6434a6e894ba225660167",
+    "semantic_hash": "b9ae4fd5d9c6434a6e894ba225660167"
+  },
+  "docker/docker-compose.override.yml": {
+    "mtime": 1794367998.2559597,
+    "seen": 1794369065.860599,
+    "ast_hash": "5530fec9583feb7c0f3d8cc69f46e8f3",
+    "semantic_hash": "5530fec9583feb7c0f3d8cc69f46e8f3"
+  },
+  "docker/docker-compose.yml": {
+    "mtime": 1794367997.4285917,
+    "seen": 1794369065.860599,
+    "ast_hash": "3a2638ba176bbcdf26505160f3259cf9",
+    "semantic_hash": "3a2638ba176bbcdf26505160f3259cf9"
+  },
+  "backend/prisma/migrations/20261109000000_init/migration.sql": {
+    "mtime": 1794278772.0,
+    "seen": 1794369065.860599,
+    "ast_hash": "6088a7838eb29baa1192aaf7a01958bd",
+    "semantic_hash": "6088a7838eb29baa1192aaf7a01958bd"
+  },
+  "backend/prisma/migrations/20261109010000_stage2/migration.sql": {
+    "mtime": 1794279514.0,
+    "seen": 1794369065.860599,
+    "ast_hash": "ed53e84c35dbe5abd888e256615a6803",
+    "semantic_hash": "ed53e84c35dbe5abd888e256615a6803"
+  },
+  "database/prisma/stage2-migration.sql": {
+    "mtime": 1794279514.0,
+    "seen": 1794369065.860599,
+    "ast_hash": "ed53e84c35dbe5abd888e256615a6803",
+    "semantic_hash": "ed53e84c35dbe5abd888e256615a6803"
+  },
+  "frontend/public/brand/logo-horizontal-negativo.svg": {
+    "mtime": 1794369362.321659,
+    "seen": 1794369380.6990917,
+    "ast_hash": "6b2ee207dac1b2b193f516227a13cb33",
+    "semantic_hash": ""
+  },
+  "frontend/public/brand/logo-horizontal-principal.svg": {
+    "mtime": 1794369362.311642,
+    "seen": 1794369380.6990917,
+    "ast_hash": "752c62ab928df376bad69be3f399cae0",
+    "semantic_hash": ""
+  },
+  "frontend/public/brand/simbolo-branco-laranja.svg": {
+    "mtime": 1794369362.3398879,
+    "seen": 1794369380.6990917,
+    "ast_hash": "58720ad3a37c868781e7f0dff0decd1d",
+    "semantic_hash": ""
+  },
+  "frontend/public/brand/simbolo-carvao-laranja.svg": {
+    "mtime": 1794369362.3313665,
+    "seen": 1794369380.6990917,
+    "ast_hash": "d63f34059ef5d58103a95484a98c41f6",
+    "semantic_hash": ""
+  },
+  "frontend/src/app/icon.svg": {
+    "mtime": 1794369362.3913689,
+    "seen": 1794369380.6990917,
+    "ast_hash": "d63f34059ef5d58103a95484a98c41f6",
     "semantic_hash": ""
   },
   "package-lock.json": {
     "mtime": 1794268889.2603838,
-    "seen": 1794269971.8615162,
+    "seen": 1794369380.6990917,
     "ast_hash": "a5b22352b390c5c76eb87a613ea27aa8",
     "semantic_hash": ""
   }
