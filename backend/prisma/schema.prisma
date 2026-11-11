@@ -1,0 +1,110 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Profile {
+  id          String   @id @default(cuid())
+  name        String
+  email       String?
+  headline    String?
+  location    String?
+  bio         String?  @db.Text
+  skills      String[] @default([])
+  experiences Json?
+  education   Json?
+  resumeText  String?  @db.Text
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Search {
+  id            String      @id @default(cuid())
+  name          String
+  query         String
+  location      String?
+  modality      String      @default("REMOTE")
+  seniority     String?
+  technologies  String[]    @default([])
+  intervalHours Int         @default(24)
+  enabled       Boolean     @default(true)
+  createdAt     DateTime    @default(now())
+  updatedAt     DateTime    @updatedAt
+  runs          SearchRun[]
+}
+
+model SearchRun {
+  id         String    @id @default(cuid())
+  searchId   String
+  search     Search    @relation(fields: [searchId], references: [id], onDelete: Cascade)
+  status     String    @default("RUNNING")
+  found      Int       @default(0)
+  error      String?
+  startedAt  DateTime  @default(now())
+  finishedAt DateTime?
+
+  @@index([searchId, startedAt])
+}
+
+model Job {
+  id           String          @id @default(cuid())
+  title        String
+  company      String
+  description  String          @db.Text
+  location     String?
+  modality     String?
+  source       String          @default("MANUAL")
+  sourceId     String?
+  url          String          @unique
+  salary       String?
+  createdAt    DateTime        @default(now())
+  updatedAt    DateTime        @updatedAt
+  applications Application[]
+  matches      JobMatch[]
+  variants     ResumeVariant[]
+
+  @@index([title, company])
+}
+
+model JobMatch {
+  id          String   @id @default(cuid())
+  jobId       String
+  job         Job      @relation(fields: [jobId], references: [id], onDelete: Cascade)
+  profileId   String
+  score       Int
+  explanation Json
+  algorithm   String   @default("keywords-v1")
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@unique([jobId, profileId])
+}
+
+model ResumeVariant {
+  id        String   @id @default(cuid())
+  jobId     String
+  job       Job      @relation(fields: [jobId], references: [id], onDelete: Cascade)
+  profileId String
+  content   String   @db.Text
+  status    String   @default("DRAFT")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([profileId, jobId])
+}
+
+model Application {
+  id        String   @id @default(cuid())
+  jobId     String
+  job       Job      @relation(fields: [jobId], references: [id], onDelete: Cascade)
+  status    String   @default("SAVED")
+  notes     String?  @db.Text
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([status])
+}
