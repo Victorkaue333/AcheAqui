@@ -125,12 +125,6 @@
     "ast_hash": "35a81207aa55db48816c0927022bb96c",
     "semantic_hash": "35a81207aa55db48816c0927022bb96c"
   },
-  "backend/next-env.d.ts": {
-    "mtime": 1794268933.5471544,
-    "seen": 1794369065.860599,
-    "ast_hash": "ba64ff7d54714a8f64db89b1003207d8",
-    "semantic_hash": "ba64ff7d54714a8f64db89b1003207d8"
-  },
   "backend/next.config.mjs": {
     "mtime": 1794278712.0,
     "seen": 1794369065.860599,
@@ -239,12 +233,6 @@
     "ast_hash": "3c449c715fd16768f9efdd1b54e22ca5",
     "semantic_hash": "3c449c715fd16768f9efdd1b54e22ca5"
   },
-  "frontend/next-env.d.ts": {
-    "mtime": 1794268892.4091945,
-    "seen": 1794369065.860599,
-    "ast_hash": "ba64ff7d54714a8f64db89b1003207d8",
-    "semantic_hash": "ba64ff7d54714a8f64db89b1003207d8"
-  },
   "frontend/next.config.mjs": {
     "mtime": 1794278712.0,
     "seen": 1794369065.860599,
@@ -306,10 +294,10 @@
     "semantic_hash": "bf67a42e1fb160c7bf1137e1bf9b6a93"
   },
   "frontend/src/components/shell.tsx": {
-    "mtime": 1794368187.1760604,
-    "seen": 1794369065.860599,
-    "ast_hash": "c94ccf79755c9fb30204c34ad4e79c91",
-    "semantic_hash": "c94ccf79755c9fb30204c34ad4e79c91"
+    "mtime": 1794369363.893958,
+    "seen": 1794369380.6987677,
+    "ast_hash": "816f5dc10afdfb3284b0afe3746d2d85",
+    "semantic_hash": ""
   },
   "frontend/src/lib/api.ts": {
     "mtime": 1794278748.0,
@@ -376,5 +364,41 @@
     "seen": 1794369065.860599,
     "ast_hash": "ed53e84c35dbe5abd888e256615a6803",
     "semantic_hash": "ed53e84c35dbe5abd888e256615a6803"
+  },
+  "frontend/public/brand/logo-horizontal-negativo.svg": {
+    "mtime": 1794369362.321659,
+    "seen": 1794369380.6990917,
+    "ast_hash": "6b2ee207dac1b2b193f516227a13cb33",
+    "semantic_hash": ""
+  },
+  "frontend/public/brand/logo-horizontal-principal.svg": {
+    "mtime": 1794369362.311642,
+    "seen": 1794369380.6990917,
+    "ast_hash": "752c62ab928df376bad69be3f399cae0",
+    "semantic_hash": ""
+  },
+  "frontend/public/brand/simbolo-branco-laranja.svg": {
+    "mtime": 1794369362.3398879,
+    "seen": 1794369380.6990917,
+    "ast_hash": "58720ad3a37c868781e7f0dff0decd1d",
+    "semantic_hash": ""
+  },
+  "frontend/public/brand/simbolo-carvao-laranja.svg": {
+    "mtime": 1794369362.3313665,
+    "seen": 1794369380.6990917,
+    "ast_hash": "d63f34059ef5d58103a95484a98c41f6",
+    "semantic_hash": ""
+  },
+  "frontend/src/app/icon.svg": {
+    "mtime": 1794369362.3913689,
+    "seen": 1794369380.6990917,
+    "ast_hash": "d63f34059ef5d58103a95484a98c41f6",
+    "semantic_hash": ""
+  },
+  "package-lock.json": {
+    "mtime": 1794268889.2603838,
+    "seen": 1794369380.6990917,
+    "ast_hash": "a5b22352b390c5c76eb87a613ea27aa8",
+    "semantic_hash": ""
   }
 }
