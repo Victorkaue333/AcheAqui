@@ -1,11 +1,11 @@
+# Ache Aqui — a plataforma self-hosted que encontra, explica e organiza as suas vagas
+
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/logotipos/logo-horizontal-negativo.svg">
     <img src="assets/logotipos/logo-horizontal-principal.svg" alt="Ache Aqui" width="340">
   </picture>
 </p>
-
-# 🔎 Ache Aqui — a plataforma self-hosted que encontra, explica e organiza as suas vagas
 
 ![Status](https://img.shields.io/badge/status-especifica%C3%A7%C3%A3o-blue?style=flat)
 ![Docs](https://img.shields.io/badge/docs-SDD%200.1%20proposta-blue?style=flat)
@@ -18,7 +18,7 @@
 ![Idioma](https://img.shields.io/badge/idioma-pt--BR-009C3B?style=flat)
 ![License](https://img.shields.io/badge/license-a%20definir-lightgrey?style=flat)
 
-> 🧭 O **Ache Aqui** é um software **self-hosted** que descobre vagas em fontes autorizadas, compara os requisitos com um currículo revisado pela própria pessoa, **explica** por que cada vaga combina (ou não) e ajuda a preparar a candidatura com controle humano em cada passo. Roda no computador ou na VPS de quem usa: currículo, histórico e preferências ficam com a pessoa, não em um SaaS. O sistema não garante contratação, não inventa fatos e não envia candidaturas sem autorização.
+> O **Ache Aqui** é um software **self-hosted** que descobre vagas em fontes autorizadas, compara os requisitos com um currículo revisado pela própria pessoa, **explica** por que cada vaga combina (ou não) e ajuda a preparar a candidatura com controle humano em cada passo. Roda no computador ou na VPS de quem usa: currículo, histórico e preferências ficam com a pessoa, não em um SaaS. O sistema não garante contratação, não inventa fatos e não envia candidaturas sem autorização.
 
 Contexto de negócio (o "porquê"): [`PROJECT_CONTEXT.md`](PROJECT_CONTEXT.md) · Requisitos: [`docs/PRD.md`](docs/PRD.md) · Contrato de execução: [`docs/spec/spec-driven-development.md`](docs/spec/spec-driven-development.md)
 
