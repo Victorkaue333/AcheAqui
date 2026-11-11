@@ -107,3 +107,19 @@ FR-CV-01 exige importar PDF/DOCX. O backend é Next.js (Node 22) e não deve dep
 Duas dependências no `backend/`: `unpdf` (pdf.js empacotado para Node, sem binários) para PDF e `mammoth` para DOCX. Tipo validado pelos primeiros bytes, limite `RESUME_MAX_BYTES` (padrão 5 MB), texto devolvido ao cliente sem persistir até a confirmação do usuário.
 ### Consequências
 PDF escaneado (sem camada de texto) não é lido: a tela pede o texto colado. Layouts em colunas podem sair fora de ordem. Export do currículo adaptado continua em `.txt` até nova decisão.
+
+## ADR-11 — Export DOCX com a biblioteca `docx`
+### Contexto
+FR-CV-03 pede exportar o currículo adaptado; recrutadores e ATS aceitam DOCX com mais previsibilidade que PDF gerado por navegador.
+### Decisão
+Dependência `docx` no `backend/` gera o arquivo em memória a partir do conteúdo da variante (`GET /api/resume-variants/export?id=&format=docx`); o proxy do frontend repassa a resposta binária. PDF fica para depois (precisaria de Chromium ou outra lib).
+### Consequências
+Documento simples (títulos, parágrafos, listas), sem template visual avançado. Verificação: o DOCX gerado deve ser relido por `mammoth` no teste.
+
+## ADR-12 — IA local opcional e candidatura sempre com consentimento por vaga
+### Contexto
+FR-AI-01 (provedor local/opcional, fallback sem IA), FR-AUTO-01/02 (preencher com revisão e autorização) e guardrails 2 e 3 do CLAUDE.md. LinkedIn, Indeed e similares proíbem automação de candidatura; o PRD não marca `applied` por clique externo.
+### Decisão
+Ollama (`OLLAMA_URL`, `OLLAMA_MODEL`) é o único provedor de IA, chamado só pelo backend via `backend/src/lib/ollama.ts`. A IA **propõe** (currículo adaptado, resumo, carta); nada é salvo como aprovado sem ação do usuário. A "fila diária" seleciona até `DAILY_APPLY_TARGET` vagas compatíveis e prepara os materiais; o envio é do usuário, uma vaga por vez, com registro explícito do status.
+### Consequências
+Sem Ollama tudo continua funcionando no modo determinístico. Nenhum bot de candidatura em portais; integrações futuras só por API oficial do portal/ATS da empresa com termos que permitam.
