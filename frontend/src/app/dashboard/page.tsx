@@ -2,13 +2,16 @@
 import {useEffect,useState} from 'react';
 import Link from 'next/link';
 import {api} from '@/lib/api';
-import {BriefcaseBusiness,Target,Search,Send,ExternalLink,ArrowRight,Plus,SlidersHorizontal} from 'lucide-react';
+import {SAVED_CHANGED} from '@/components/shell';
+import {BriefcaseBusiness,Target,Search,Send,ExternalLink,ArrowRight,ArrowUp,Clock,Plus,SlidersHorizontal,Bookmark,Binoculars,MapPin,ChevronRight,Pause,Play,BadgeCheck} from 'lucide-react';
 
-type Stats={jobs:number;searches:number;activeSearches:number;applications:number;matches:number;lastRun:{status:string;startedAt:string;finishedAt:string|null;error:string|null}|null};
+type Stats={jobs:number;searches:number;activeSearches:number;applications:number;matches:number;saved:number;inProgress:number;jobsLast7Days:number;matchesLast7Days:number;lastRun:{status:string;startedAt:string;finishedAt:string|null;error:string|null}|null};
 type Job={id:string;title:string;company:string;url:string;location:string|null;modality:string|null};
-type Match={id:string;score:number;job:Job};
+type Match={id:string;score:number;job:Job;explanation?:{requirements?:string[];matched?:string[]}};
 type SearchItem={id:string;name:string;query:string;modality:string;intervalHours:number;enabled:boolean};
+type Application={id:string;jobId:string;status:string};
 const MODALITY:Record<string,string>={REMOTE:'Remoto',HYBRID:'Híbrido',ONSITE:'Presencial'};
+const LEVELS=['Estágio','Júnior','Pleno','Sênior'];
 const when=(iso:string)=>new Date(iso).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'});
 
 export default function Dashboard(){
@@ -17,31 +20,48 @@ export default function Dashboard(){
  const[needsProfile,setNeedsProfile]=useState(false);
  const[recent,setRecent]=useState<Job[]>([]);
  const[searches,setSearches]=useState<SearchItem[]>([]);
+ const[apps,setApps]=useState<Application[]>([]);
  const[error,setError]=useState('');
- const[form,setForm]=useState({query:'',modality:'REMOTE',location:'Brasil'});
+ const[form,setForm]=useState({query:'',modality:'REMOTE',seniority:'',location:'Brasil'});
  const[message,setMessage]=useState('');
  const[busy,setBusy]=useState(false);
  const loadSearches=()=>api<SearchItem[]>('searches').then(setSearches).catch(e=>setError(e.message));
+ const loadStats=()=>api<Stats>('stats').then(setStats).catch(e=>setError(e.message));
+ const loadApps=()=>api<Application[]>('applications').then(setApps).catch(e=>setError(e.message));
  useEffect(()=>{
   // Each block loads on its own so one failure does not blank the page.
-  api<Stats>('stats').then(setStats).catch(e=>setError(e.message));
+  loadStats();loadApps();loadSearches();
   api<Match[]>('matches').then(setMatches).catch(e=>{if(/perfil/i.test(e.message))setNeedsProfile(true);else setError(e.message)});
   api<{items:Job[]}>('jobs?page=1').then(r=>setRecent(r.items.slice(0,5))).catch(e=>setError(e.message));
-  loadSearches();
  },[]);
  async function createSearch(e:React.FormEvent){
   e.preventDefault();setBusy(true);setMessage('');
-  try{await api('searches',{method:'POST',body:JSON.stringify({name:form.query,...form})});setForm(f=>({...f,query:''}));setMessage('Busca criada. A coleta é feita pelo worker opcional.');loadSearches()}
+  const {seniority,...rest}=form;
+  try{await api('searches',{method:'POST',body:JSON.stringify({name:form.query,...rest,...(seniority?{seniority}:{})})});setForm(f=>({...f,query:''}));setMessage('Busca criada. A coleta é feita pelo worker opcional.');loadSearches();loadStats()}
   catch(err){setMessage((err as Error).message)}finally{setBusy(false)}
  }
+ async function toggleSave(jobId:string){
+  const app=apps.find(a=>a.jobId===jobId);
+  try{
+   if(app)await api(`applications?id=${encodeURIComponent(app.id)}`,{method:'DELETE'});
+   else await api('applications',{method:'POST',body:JSON.stringify({jobId})});
+   await Promise.all([loadApps(),loadStats()]);window.dispatchEvent(new Event(SAVED_CHANGED));
+  }catch(err){setError((err as Error).message)}
+ }
+ async function toggleSearch(s:SearchItem){
+  try{await api('searches',{method:'PATCH',body:JSON.stringify({id:s.id,enabled:!s.enabled})});loadSearches();loadStats()}
+  catch(err){setError((err as Error).message)}
+ }
  const metrics=[
-  {name:'Vagas encontradas',value:stats?.jobs,icon:BriefcaseBusiness},
-  {name:'Compatíveis',value:stats?.matches,icon:Target},
-  {name:'Buscas ativas',value:stats&&`${stats.activeSearches}/${stats.searches}`,icon:Search},
-  {name:'Candidaturas',value:stats?.applications,icon:Send},
+  {name:'Vagas encontradas',value:stats?.jobs,icon:BriefcaseBusiness,pill:stats?.jobsLast7Days?`+${stats.jobsLast7Days} em 7 dias`:null,info:false},
+  {name:'Compatíveis',value:stats?.matches,icon:Target,pill:stats?.matchesLast7Days?`+${stats.matchesLast7Days} em 7 dias`:null,info:false},
+  {name:'Vagas salvas',value:stats?.saved,icon:Bookmark,pill:null,info:false},
+  {name:'Candidaturas',value:stats&&stats.applications-stats.saved,icon:Send,pill:stats?.inProgress?`${stats.inProgress} em andamento`:null,info:true},
  ];
  const recommended=matches.length>0;
- const rows=recommended?matches.map(m=>({...m.job,score:m.score as number|null})):recent.map(j=>({...j,score:null as number|null}));
+ const rows=recommended
+  ?matches.map(m=>({...m.job,score:m.score as number|null,tags:(m.explanation?.requirements??[]).slice(0,5),hits:new Set((m.explanation?.matched??[]).map(t=>t.toLowerCase()))}))
+  :recent.map(j=>({...j,score:null as number|null,tags:[] as string[],hits:new Set<string>()}));
  const run=stats?.lastRun;
  return <div className="space-y-7">
   <header className="flex flex-wrap items-end justify-between gap-3">
@@ -49,41 +69,67 @@ export default function Dashboard(){
    <p className="muted text-sm">{run?`Última coleta: ${when(run.startedAt)} · ${run.status}${run.error?` · ${run.error}`:''}`:'Nenhuma coleta executada ainda'}</p>
   </header>
   {error&&<p role="alert" className="text-red-500">{error}. Verifique o backend e o banco de dados.</p>}
-  <div className="grid sm:grid-cols-2 xl:grid-cols-4 gap-4">
-   {metrics.map(m=><div key={m.name} className="panel p-5"><span className="metric-icon"><m.icon size={22}/></span><p className="text-3xl font-bold mt-4">{m.value??'—'}</p><p className="muted text-sm mt-1">{m.name}</p></div>)}
-  </div>
-  <div className="grid xl:grid-cols-[1fr_360px] gap-5 items-start">
-   <section className="panel p-6 space-y-4">
-    <div className="flex items-start justify-between gap-3">
-     <div><h2 className="font-bold text-xl">{recommended?'Vagas recomendadas para você':'Vagas recentes'}</h2><p className="muted text-sm">{recommended?'Com base no seu perfil, buscas e preferências.':'Últimas vagas cadastradas. A compatibilidade aparece depois de calcular o match com o seu perfil.'}</p></div>
-     <Link className="text-sm font-bold inline-flex items-center gap-1 shrink-0" href="/vagas">Ver todas <ArrowRight size={16}/></Link>
+  <div className="grid xl:grid-cols-[1fr_380px] gap-6 items-start">
+   <div className="space-y-6 min-w-0">
+    <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+     {metrics.map(m=><div key={m.name} className="panel p-5">
+      <m.icon size={28} className="text-accent" aria-hidden="true"/>
+      <p className="text-3xl font-bold mt-3">{m.value??'—'}</p>
+      <p className="text-sm mt-1">{m.name}</p>
+      {m.pill&&<span className={`pill mt-3${m.info?' pill-info':''}`}>{m.info?<Clock size={14} aria-hidden="true"/>:<ArrowUp size={14} aria-hidden="true"/>}{m.pill}</span>}
+     </div>)}
     </div>
-    {needsProfile&&<div className="rounded-xl p-4 text-sm" style={{background:'var(--brand-soft)'}}>Cadastre seu perfil para receber recomendações. <Link className="font-bold text-accent" href="/perfil">Completar perfil</Link></div>}
-    <div className="space-y-3">
-     {rows.map(j=><article key={j.id} className="job-row">
-      <span className="metric-icon"><BriefcaseBusiness size={20}/></span>
-      <div className="min-w-0 flex-1">
-       <h3 className="font-bold truncate">{j.title}</h3>
-       <p className="muted text-sm truncate">{[j.company,j.location,j.modality&&(MODALITY[j.modality]??j.modality)].filter((v,i,a)=>v&&a.findIndex(x=>x?.toLowerCase()===v.toLowerCase())===i).join(' · ')}</p>
-       {j.score!==null&&<span className="badge mt-2">{j.score}% Match</span>}
-      </div>
-      <a className="btn text-sm inline-flex items-center gap-1 shrink-0" href={j.url} target="_blank" rel="noopener noreferrer">Ver vaga <ExternalLink size={14}/></a>
-     </article>)}
-     {!recommended&&recent.length===0&&<div className="rounded-xl p-6 text-center" style={{background:'var(--subtle)'}}><p className="font-bold">Nenhuma vaga ainda</p><p className="muted text-sm mt-1">Cadastre uma vaga ou crie uma busca para o worker coletar.</p><div className="flex justify-center gap-3 mt-4"><Link className="btn text-sm" href="/vagas">Adicionar vaga</Link><Link className="btn-secondary text-sm inline-flex items-center gap-2" href="/buscas"><Plus size={14}/> Criar busca</Link></div></div>}
-    </div>
-   </section>
+    <section className="space-y-4">
+     <div className="flex items-start justify-between gap-3">
+      <div><h2 className="font-bold text-xl">{recommended?'Vagas recomendadas para você':'Vagas recentes'}</h2><p className="muted text-sm">{recommended?'Com base no seu perfil, buscas e preferências.':'Últimas vagas cadastradas. A compatibilidade aparece depois de calcular o match com o seu perfil.'}</p></div>
+      <Link className="text-sm font-bold inline-flex items-center gap-1 shrink-0" href="/vagas">Ver todas <ArrowRight size={16}/></Link>
+     </div>
+     {needsProfile&&<div className="rounded-xl p-4 text-sm" style={{background:'var(--brand-soft)'}}>Cadastre seu perfil para receber recomendações. <Link className="font-bold text-accent" href="/perfil">Completar perfil</Link></div>}
+     <div className="space-y-3">
+      {rows.map(j=>{const app=apps.find(a=>a.jobId===j.id);const locked=!!app&&app.status!=='SAVED';return <article key={j.id} className="job-row">
+       <span className="metric-icon"><BriefcaseBusiness size={20}/></span>
+       <div className="min-w-0 flex-1">
+        <h3 className="font-bold truncate">{j.title}</h3>
+        <p className="muted text-sm truncate">{[j.company,j.location,j.modality&&(MODALITY[j.modality]??j.modality)].filter((v,i,a)=>v&&a.findIndex(x=>x?.toLowerCase()===v.toLowerCase())===i).join(' · ')}</p>
+        {(j.score!==null||j.tags.length>0)&&<div className="flex flex-wrap items-center gap-2 mt-2">
+         {j.score!==null&&<span className="badge !inline-flex items-center gap-1"><BadgeCheck size={13} aria-hidden="true"/>{j.score}% Match</span>}
+         {j.tags.map(t=><span key={t} className={`chip${j.hits.has(t.toLowerCase())?' chip-hit':''}`} title={j.hits.has(t.toLowerCase())?'Presente no seu perfil':'Ausente no seu perfil'}>{t}</span>)}
+        </div>}
+       </div>
+       <button type="button" className="icon-btn text-accent shrink-0" onClick={()=>toggleSave(j.id)} disabled={locked} aria-pressed={!!app} aria-label={locked?`${j.title}: já está em candidaturas`:app?`Remover ${j.title} das vagas salvas`:`Salvar ${j.title}`} title={locked?'Já está em candidaturas':app?'Remover das salvas':'Salvar vaga'}><Bookmark size={20} fill={app?'currentColor':'none'}/></button>
+       <a className="btn text-sm inline-flex items-center gap-1 shrink-0" href={j.url} target="_blank" rel="noopener noreferrer">Ver vaga <ExternalLink size={14}/></a>
+      </article>})}
+      {!recommended&&recent.length===0&&<div className="rounded-xl p-6 text-center" style={{background:'var(--subtle)'}}><p className="font-bold">Nenhuma vaga ainda</p><p className="muted text-sm mt-1">Cadastre uma vaga ou crie uma busca para o worker coletar.</p><div className="flex justify-center gap-3 mt-4"><Link className="btn text-sm" href="/vagas">Adicionar vaga</Link><Link className="btn-secondary text-sm inline-flex items-center gap-2" href="/buscas"><Plus size={14}/> Criar busca</Link></div></div>}
+     </div>
+    </section>
+   </div>
    <aside className="space-y-5">
     <form onSubmit={createSearch} className="panel p-6 space-y-4">
-     <div className="flex items-center gap-3"><span className="metric-icon"><Search size={20}/></span><div><h2 className="font-bold text-lg">Buscar vagas</h2><p className="muted text-sm">Cria uma busca para a coleta.</p></div></div>
-     <label className="block text-sm font-medium">Cargo ou palavra-chave<input required className="field mt-2" placeholder="Ex.: Desenvolvedor, Python, Remoto..." value={form.query} onChange={e=>setForm(f=>({...f,query:e.target.value}))}/></label>
-     <label className="block text-sm font-medium">Modalidade<select className="field mt-2" value={form.modality} onChange={e=>setForm(f=>({...f,modality:e.target.value}))}>{Object.entries(MODALITY).map(([k,v])=><option key={k} value={k}>{v}</option>)}</select></label>
-     <label className="block text-sm font-medium">Localização<input className="field mt-2" value={form.location} onChange={e=>setForm(f=>({...f,location:e.target.value}))}/></label>
+     <div className="flex items-center gap-3"><span className="metric-icon"><Binoculars size={22}/></span><div><h2 className="font-bold text-lg">Explorar vagas</h2><p className="muted text-sm">Crie uma busca para a coleta encontrar novas oportunidades.</p></div></div>
+     <label className="block text-sm font-semibold">Buscar por cargo ou palavra-chave
+      <span className="relative block mt-2"><Search size={16} className="muted absolute left-3 top-1/2 -translate-y-1/2" aria-hidden="true"/><input required className="field !pl-9" placeholder="Ex.: Desenvolvedor, Python, Remoto..." value={form.query} onChange={e=>setForm(f=>({...f,query:e.target.value}))}/></span>
+     </label>
+     <div className="grid grid-cols-2 gap-4">
+      <fieldset><legend className="text-sm font-semibold mb-2">Modalidade</legend><div className="space-y-2">
+       {Object.entries(MODALITY).map(([k,v])=><label key={k} className="check-option"><input type="radio" name="modality" value={k} checked={form.modality===k} onChange={()=>setForm(f=>({...f,modality:k}))}/>{v}</label>)}
+      </div></fieldset>
+      <label className="block text-sm font-semibold">Nível<select className="field mt-2" value={form.seniority} onChange={e=>setForm(f=>({...f,seniority:e.target.value}))}><option value="">Qualquer nível</option>{LEVELS.map(l=><option key={l} value={l}>{l}</option>)}</select></label>
+     </div>
+     <label className="block text-sm font-semibold">Localização
+      <span className="relative block mt-2"><MapPin size={16} className="muted absolute left-3 top-1/2 -translate-y-1/2" aria-hidden="true"/><input className="field !pl-9" value={form.location} onChange={e=>setForm(f=>({...f,location:e.target.value}))}/></span>
+     </label>
+     <Link href="/buscas" className="flex items-center gap-3 py-3 border-y text-sm font-medium" style={{borderColor:'var(--line)'}}><SlidersHorizontal size={18} aria-hidden="true"/><span className="flex-1">Mais filtros</span><ChevronRight size={18} aria-hidden="true"/></Link>
      <button className="btn w-full inline-flex items-center justify-center gap-2" disabled={busy}><Search size={16}/>{busy?'Salvando...':'Buscar vagas'}</button>
      <p role="status" className="muted text-sm">{message}</p>
     </form>
     <div className="panel p-6 space-y-3">
-     <div className="flex items-center justify-between gap-3"><div className="flex items-center gap-3"><span className="metric-icon"><SlidersHorizontal size={20}/></span><div><h2 className="font-bold text-lg">Minhas buscas</h2><p className="muted text-sm">Gerencie suas buscas ativas.</p></div></div><Link className="btn-secondary text-sm inline-flex items-center gap-1 shrink-0" href="/buscas"><Plus size={14}/> Nova</Link></div>
-     {searches.slice(0,4).map(s=><div key={s.id} className="flex items-center justify-between gap-3 py-2 border-t" style={{borderColor:'var(--line)'}}><div className="min-w-0"><p className="font-bold truncate">{s.name}</p><p className="muted text-sm truncate">{s.query} · {MODALITY[s.modality]??s.modality} · A cada {s.intervalHours}h</p></div><span className={s.enabled?'badge':'chip'}>{s.enabled?'Ativa':'Pausada'}</span></div>)}
+     <div className="flex items-center justify-between gap-3"><div className="flex items-center gap-3"><span className="metric-icon"><SlidersHorizontal size={20}/></span><div><h2 className="font-bold text-lg">Minhas buscas</h2><p className="muted text-sm">Gerencie suas buscas ativas.</p></div></div><Link className="btn-secondary text-sm inline-flex items-center gap-1 shrink-0 text-accent font-bold" style={{borderColor:'#ff783d'}} href="/buscas"><Plus size={14}/> Nova busca</Link></div>
+     {searches.slice(0,4).map(s=><div key={s.id} className="flex items-center gap-3 py-2 border-t" style={{borderColor:'var(--line)'}}>
+      <span className="metric-icon !p-2"><Search size={16}/></span>
+      <div className="min-w-0 flex-1"><p className="font-bold truncate">{s.name}</p><p className="muted text-sm truncate">{s.query} · {MODALITY[s.modality]??s.modality} · A cada {s.intervalHours}h</p></div>
+      <span className={s.enabled?'badge':'chip'}>{s.enabled?'Ativa':'Pausada'}</span>
+      <button type="button" className="icon-btn !w-8 !h-8 shrink-0" onClick={()=>toggleSearch(s)} aria-pressed={!s.enabled} aria-label={s.enabled?`Pausar busca ${s.name}`:`Retomar busca ${s.name}`} title={s.enabled?'Pausar':'Retomar'}>{s.enabled?<Pause size={16}/>:<Play size={16}/>}</button>
+     </div>)}
      {searches.length===0&&<p className="muted text-sm">Nenhuma busca configurada.</p>}
     </div>
    </aside>
