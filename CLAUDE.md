@@ -3,7 +3,20 @@
 > Instruções para qualquer agente de IA. **Não declarar implementado o que está somente especificado.** Ordem: SDD → PRD/ADRs → guias de domínio → código/configuração executável (para constatar comportamento real).
 
 ## Identidade e estado
-Ache Aqui, plataforma self-hosted de busca e gestão de vagas. Fase: documentação e planejamento. Não há aplicação entregue neste pacote.
+Ache Aqui, plataforma self-hosted de busca e gestão de vagas. Fase: MVP executável. Existe código em `backend/` (Next.js API + Prisma), `frontend/` (Next.js UI) e `python/` (coletor JobSpy), com Compose em `docker/`. Grande parte da documentação em `docs/` ainda descreve o plano (BullMQ, Redis, pnpm) e não o código real — confiar no código para constatar comportamento.
+
+## Modelos de IA (Claude Code) — obrigatório
+- **Não usar Fable** (Mythos-class) neste repositório. Usar só os modelos baratos: **Opus** e **Haiku**.
+- Sessão principal: `/model opus` (ou `/model haiku` para tarefas simples). CLAUDE.md não troca o modelo de uma sessão já aberta; é o usuário quem seleciona.
+- Subagentes (Agent tool): sempre passar `model: "haiku"` (busca, leitura, localização de código) ou `model: "opus"` (implementação, revisão). Nunca usar `subagent_type: "fork"`, que herda o modelo da sessão.
+- Vale também para extração semântica do graphify e qualquer outra automação disparada daqui.
+
+## Rodar o projeto
+- Pré-requisitos: Docker Desktop ativo, `.env` na raiz com `POSTGRES_PASSWORD` e `API_TOKEN` (copiar de `.env.example`).
+- Compose e Dockerfiles ficam em `docker/`; os caminhos são relativos à raiz, por isso rodar sempre pelos scripts da raiz: `npm run docker:up`, `npm run docker:ps`, `npm run docker:logs`, `npm run docker:down`.
+- App: `http://127.0.0.1:3000`. Backend só na rede interna (`backend:3001`); frontend fala com ele via `/api/proxy/*`.
+- Coletor Python é opcional e fica atrás de um profile: `COMPOSE_PROFILES=worker npm run docker:up` (`--profile` é flag global do compose e não passa pelos scripts npm).
+- Fora do Docker: `npm run docker:db` sobe só o Postgres (porta 5432 no loopback); depois `npm run dev` para front+back com `backend/.env` e `frontend/.env`. Não combinar `docker:up` com `npm run dev`: os dois ocupam a porta 3000.
 
 ## Stack e limites
 Next.js App Router no web/BFF; worker TypeScript BullMQ; coletor Python isolado; PostgreSQL/Prisma; Redis; Docker Compose. Frontend e backend são **fronteiras lógicas separadas** dentro do mesmo app Next.js; jobs não rodam em request HTTP.
@@ -32,6 +45,7 @@ O repositório carrega um grafo de conhecimento gerado pelo Graphify em `graphif
 7. Não adicionar dependências/serviços sem justificativa e ADR quando estrutural.
 8. Marcar decisões pendentes com `[PRECISA ESCLARECER]`.
 9. Commit ou PR, quando pedido, sai **sem autoria nem assinatura de IA**: nenhum `Co-Authored-By` de Claude, Codex ou outra IA, nenhum rodapé "Generated with …", nenhum trailer automático. O autor é só o usuário. Vale para qualquer ferramenta de IA que atue neste repositório.
+10. Commits de trabalho já implementado saem **feature por feature**: um commit por feature (ex.: `feat(backend): API de buscas`, `feat(frontend): tela de vagas`, `chore(docker): compose em docker/`), direto na `main`, sem branches, e `git push` ao final. Nunca um commit único com tudo misturado. Só quando o usuário pedir o commit.
 
 ## Processo de feature
 Consultar o grafo, criar spec usando `docs/templates/feature/README.md`, rastrear FR→tela→endpoint→tabela→teste, implementar testes, rodar lint/typecheck/test/build e atualizar docs, changelog e grafo. Comandos só são válidos depois de definidos no package.json real.
