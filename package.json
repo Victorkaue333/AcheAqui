@@ -1,0 +1,22 @@
+{
+  "name": "ache-aqui",
+  "private": true,
+  "packageManager": "npm@10.9.2",
+  "workspaces": ["frontend", "backend"],
+  "scripts": {
+    "dev": "concurrently -n FRONT,BACK -c cyan,orange \"npm run dev -w frontend\" \"npm run dev -w backend\"",
+    "build": "npm run build -w backend && npm run build -w frontend",
+    "typecheck": "npm run typecheck -w backend && npm run typecheck -w frontend",
+    "db:generate": "npm run db:generate -w backend",
+    "db:migrate": "npm run db:migrate -w backend",
+    "docker:up": "docker compose --project-directory . -f docker/docker-compose.yml -f docker/docker-compose.override.yml up -d --build",
+    "docker:db": "docker compose --project-directory . -f docker/docker-compose.yml -f docker/docker-compose.override.yml up -d postgres",
+    "docker:down":"docker compose --project-directory . -f docker/docker-compose.yml -f docker/docker-compose.override.yml down",
+    "docker:logs": "docker compose --project-directory . -f docker/docker-compose.yml -f docker/docker-compose.override.yml logs -f --tail=100",
+    "docker:ps": "docker compose --project-directory . -f docker/docker-compose.yml -f docker/docker-compose.override.yml ps"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "typescript": "^5.7.3"
+  }
+}
