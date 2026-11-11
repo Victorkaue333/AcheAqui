@@ -1,0 +1,2 @@
+import {NextRequest,NextResponse} from 'next/server';import {guard} from '@/lib/http';
+export async function GET(req:NextRequest){const denied=guard(req);if(denied)return denied;const base=process.env.OLLAMA_URL;if(!base)return NextResponse.json({configured:false,available:false});try{const r=await fetch(new URL('/api/tags',base),{signal:AbortSignal.timeout(3000),cache:'no-store'});return NextResponse.json({configured:true,available:r.ok})}catch{return NextResponse.json({configured:true,available:false})}}
