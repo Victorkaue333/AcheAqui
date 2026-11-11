@@ -27,6 +27,7 @@ services:
     environment:
       DATABASE_URL: postgresql://acheaqui:${POSTGRES_PASSWORD}@postgres:5432/acheaqui?schema=public
       API_TOKEN: ${API_TOKEN:?Defina API_TOKEN no .env}
+      RESUME_MAX_BYTES: ${RESUME_MAX_BYTES:-5242880}
     depends_on:
       postgres:
         condition: service_healthy

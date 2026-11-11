@@ -4,6 +4,8 @@ export async function GET(req:NextRequest){const denied=guard(req);if(denied)ret
 export async function POST(req:NextRequest){const denied=guard(req);if(denied)return denied;try{
  const {jobId}=z.object({jobId:z.string().min(1)}).parse(await req.json());const [profile,job]=await Promise.all([db.profile.findFirst(),db.job.findUnique({where:{id:jobId}})]);
  if(!profile||!job)return NextResponse.json({error:'Perfil ou vaga não encontrado'},{status:404});
+ const existing=await db.resumeVariant.findFirst({where:{jobId,profileId:profile.id,status:'DRAFT'}});
+ if(existing)return NextResponse.json({variant:existing,warning:'Rascunho existente reaproveitado.'});
  const result=match(profile,job);
  const relevant=profile.skills.filter(s=>result.matched.some(m=>m.toLowerCase()===s.toLowerCase()));
  const remaining=profile.skills.filter(s=>!relevant.includes(s));

@@ -11,9 +11,10 @@
     "db:migrate": "npm run db:migrate -w backend",
     "docker:up": "docker compose --project-directory . -f docker/docker-compose.yml -f docker/docker-compose.override.yml up -d --build",
     "docker:db": "docker compose --project-directory . -f docker/docker-compose.yml -f docker/docker-compose.override.yml up -d postgres",
-    "docker:down":"docker compose --project-directory . -f docker/docker-compose.yml -f docker/docker-compose.override.yml down",
+    "docker:down": "docker compose --project-directory . -f docker/docker-compose.yml -f docker/docker-compose.override.yml down",
     "docker:logs": "docker compose --project-directory . -f docker/docker-compose.yml -f docker/docker-compose.override.yml logs -f --tail=100",
-    "docker:ps": "docker compose --project-directory . -f docker/docker-compose.yml -f docker/docker-compose.override.yml ps"
+    "docker:ps": "docker compose --project-directory . -f docker/docker-compose.yml -f docker/docker-compose.override.yml ps",
+    "test": "npm run test -w backend"
   },
   "devDependencies": {
     "concurrently": "^9.1.2",
