@@ -1,0 +1,29 @@
+[
+ {
+  "_synthetic": "Sintético: a JobSpy faz scraping do Indeed e não foi executada aqui; colunas conforme o JobPost Schema do README do JobSpy.",
+  "title": "Desenvolvedor Python Pleno",
+  "company": "Acme Tecnologia",
+  "job_url": "https://br.indeed.com/viewjob?jk=abc123",
+  "location": "São Paulo, SP, BR",
+  "is_remote": true,
+  "description": "Vaga para **Python** e Django.",
+  "date_posted": "2026-11-10",
+  "job_level": null
+ },
+ {
+  "title": "Analista de Dados",
+  "company": "Globex",
+  "job_url": "https://br.indeed.com/viewjob?jk=def456",
+  "location": NaN,
+  "is_remote": false,
+  "description": NaN,
+  "date_posted": NaN,
+  "job_level": NaN
+ },
+ {
+  "title": "Sem empresa",
+  "company": NaN,
+  "job_url": "https://br.indeed.com/viewjob?jk=zzz",
+  "is_remote": false
+ }
+]

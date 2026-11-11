@@ -1,0 +1,18 @@
+{
+ "_synthetic": "Sintético: sem JOOBLE_KEY; campos conforme https://jooblehelpcenter.freshdesk.com/en/support/solutions/articles/60001448238-rest-api-documentation",
+ "totalCount": 1,
+ "jobs": [
+  {
+   "id": -123456789,
+   "title": "Engenheiro de Software",
+   "location": "Curitiba",
+   "snippet": "&nbsp;...trabalhar com <b>React</b> e TypeScript...&nbsp;",
+   "salary": "R$ 9.000 - R$ 12.000",
+   "source": "exemplo.com.br",
+   "type": "Tempo integral",
+   "link": "https://jooble.org/desc/-123456789",
+   "company": "Umbrella",
+   "updated": "2026-11-10T08:30:00.0000000"
+  }
+ ]
+}

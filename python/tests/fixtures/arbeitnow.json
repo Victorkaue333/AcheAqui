@@ -1,0 +1,55 @@
+{
+ "data": [
+  {
+   "slug": "senior-consultant-lucanet-consolidation-fpa-berlin-455229",
+   "company_name": "Right Search",
+   "title": "Senior Consultant Lucanet – Consolidation & FP&A (w/m/d)",
+   "description": "<p>WICHTIG: Wer keine Remote‑Arbeit oder 5‑10 % Reisebereitschaft akzeptiert, ist hier falsch.</p><p>Du willst nicht nur ein weiteres Consulting‑Projekt abarbeiten, sondern eigenverantwortlich Lucanet‑Implementierungen von Tag 1 an leiten. Du willst dabei volle Autonomie, Remote‑First und bis zu 30 Tage Workation im EU‑Ausland.</p><p>Hier geht es nicht um ständige Büro‑Präsenz und endlose Meetings. Hier geht es um High‑Impact‑Projekte bei Top‑Klienten, ein Grundgehalt von 70‑90 k €, bis zu 20 % Bonus und die Chance, KI‑Lösungen mit Claude zu bauen.</p><h2>Unser Kunde</h2><p>Ein unabhängiges Be",
+   "remote": true,
+   "url": "https://www.arbeitnow.com/jobs/companies/right-search/senior-consultant-lucanet-consolidation-fpa-berlin-455229",
+   "tags": [
+    "Remote",
+    "SAP/ERP Consulting",
+    "Development"
+   ],
+   "job_types": [
+    "Unbefristeter arbeitsvertrag",
+    "berufserfahren"
+   ],
+   "location": "Berlin",
+   "created_at": 1794358831
+  },
+  {
+   "slug": "account-executive-germany-berlin-155760",
+   "company_name": "Upvest",
+   "title": "Account Executive Germany (f/m/d)",
+   "description": "<p style=\"min-height:1.5em\">At Upvest, we are on a <strong>mission to make investing as easy as spending money</strong>. Upvest empowers businesses to offer a wide range of investment products and the best experience in the field of capital market investment and retirement planning. Upvest’s Investment API is easy to integrate so that fintechs and financial institutions can save resources and fully focus on their core business.</p><p style=\"min-height:1.5em\">We are proud to partner with Europe’s leading Fintechs and financial institutions such as DKB, Revolut, N26 and Raisin. Founded in 2017 b",
+   "remote": false,
+   "url": "https://www.arbeitnow.com/jobs/companies/upvest/account-executive-germany-berlin-155760",
+   "tags": [
+    "Growth"
+   ],
+   "job_types": [
+    "Full Time"
+   ],
+   "location": "Berlin",
+   "created_at": 1794368415
+  }
+ ],
+ "links": {
+  "first": "https://www.arbeitnow.com/api/job-board-api?page=1",
+  "last": null,
+  "prev": null,
+  "next": "https://www.arbeitnow.com/api/job-board-api?page=2"
+ },
+ "meta": {
+  "current_page": 1,
+  "current_page_url": "https://www.arbeitnow.com/api/job-board-api?page=1",
+  "from": 1,
+  "path": "https://www.arbeitnow.com/api/job-board-api",
+  "per_page": 300,
+  "to": 300,
+  "terms": "This is a free public API for jobs, please do not abuse. I would appreciate linking back to the site. By using the API, you agree to the terms of service present on Arbeitnow.com",
+  "info": "Jobs are updated every hour and order by the `created_at` timestamp. Use `?page=` to paginate. Read more information here: https://www.arbeitnow.com/blog/job-board-api"
+ }
+}

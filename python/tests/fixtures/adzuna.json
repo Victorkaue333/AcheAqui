@@ -1,0 +1,36 @@
+{
+ "_synthetic": "Sintético: sem ADZUNA_APP_ID/ADZUNA_APP_KEY; campos conforme o exemplo de https://developer.adzuna.com/docs/search",
+ "__CLASS__": "Adzuna::API::Response::JobSearchResults",
+ "count": 1,
+ "results": [
+  {
+   "__CLASS__": "Adzuna::API::Response::Job",
+   "id": "4321",
+   "title": "Desenvolvedor Backend Node.js",
+   "description": "Experiência com Node.js e PostgreSQL.",
+   "created": "2026-11-10T12:00:00Z",
+   "redirect_url": "https://www.adzuna.com.br/land/ad/4321",
+   "company": {
+    "__CLASS__": "Adzuna::API::Response::Company",
+    "display_name": "Initech"
+   },
+   "location": {
+    "__CLASS__": "Adzuna::API::Response::Location",
+    "area": [
+     "Brasil",
+     "SP"
+    ],
+    "display_name": "São Paulo, SP"
+   },
+   "salary_min": 8000,
+   "salary_max": 12000,
+   "salary_is_predicted": "0",
+   "contract_time": "full_time",
+   "category": {
+    "__CLASS__": "Adzuna::API::Response::Category",
+    "label": "Vagas de TI",
+    "tag": "it-jobs"
+   }
+  }
+ ]
+}
