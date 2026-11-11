@@ -1,15 +1,1 @@
-{
-  "6": "Estrutura planejada (monorepo pnpm)",
-  "8": "CLAUDE.md — Ache Aqui",
-  "9": "spec/spec-driven-development.md (SDD)",
-  "12": "Web + BFF (apps/web)",
-  "14": "FR-CV-01 — Importar PDF/DOCX, extrair e revisar fatos antes do uso",
-  "16": "Code-Style.md",
-  "19": "backend",
-  "22": "Segurança (stack-alvo, ADR-07)",
-  "23": "logotipos/",
-  "28": "Ache Aqui",
-  "29": "Worker (apps/worker)",
-  "30": "devDependencies",
-  "32": "Coletor (services/collector)"
-}
+{}

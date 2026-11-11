@@ -18,10 +18,10 @@
     "semantic_hash": "ce87689c13e61e0ff0c5cdf4367c830b"
   },
   "README.md": {
-    "mtime": 1794255024.2194462,
-    "seen": 1794256703.8083174,
-    "ast_hash": "33de5bce58d1fd837afc0d281020a4c4",
-    "semantic_hash": "33de5bce58d1fd837afc0d281020a4c4"
+    "mtime": 1794369791.8624263,
+    "seen": 1794370712.9638214,
+    "ast_hash": "5f37563ecb6716e204ffa848d6310039",
+    "semantic_hash": "5f37563ecb6716e204ffa848d6310039"
   },
   "SECURITY.md": {
     "mtime": 1794262530.0,
@@ -54,10 +54,10 @@
     "semantic_hash": "1349c396381053a0970decc30f886099"
   },
   "docs/CHANGELOG.md": {
-    "mtime": 1794254773.8864338,
-    "seen": 1794256703.8093174,
-    "ast_hash": "caaa27c87d102dbe5a3e8144472bb12c",
-    "semantic_hash": "caaa27c87d102dbe5a3e8144472bb12c"
+    "mtime": 1794370147.9543881,
+    "seen": 1794370712.9638214,
+    "ast_hash": "12dd05b4ef7558c4bc729ad0934b6803",
+    "semantic_hash": "12dd05b4ef7558c4bc729ad0934b6803"
   },
   "docs/Code-Style.md": {
     "mtime": 1794262530.0,
@@ -192,10 +192,10 @@
     "semantic_hash": "fed650ae1420a411978dd8f61e505342"
   },
   "backend/src/app/api/stats/route.ts": {
-    "mtime": 1794278712.0,
-    "seen": 1794369065.860599,
-    "ast_hash": "83014370c87789a4555f9b05c1098a3b",
-    "semantic_hash": "83014370c87789a4555f9b05c1098a3b"
+    "mtime": 1794369952.61035,
+    "seen": 1794370712.9638214,
+    "ast_hash": "812b8f206ca12403d8597f7692599490",
+    "semantic_hash": "812b8f206ca12403d8597f7692599490"
   },
   "backend/src/app/layout.tsx": {
     "mtime": 1794278712.0,
@@ -252,10 +252,10 @@
     "semantic_hash": "222a79a9879c7cd4d9980533b7639465"
   },
   "frontend/src/app/api/proxy/[...path]/route.ts": {
-    "mtime": 1794278748.0,
-    "seen": 1794369065.860599,
-    "ast_hash": "5b2c7e5c8a5935c550be45ce72790f2b",
-    "semantic_hash": "5b2c7e5c8a5935c550be45ce72790f2b"
+    "mtime": 1794369953.4546077,
+    "seen": 1794370712.9638214,
+    "ast_hash": "30f4503988c72eb5cbf6a823fb73daf5",
+    "semantic_hash": "30f4503988c72eb5cbf6a823fb73daf5"
   },
   "frontend/src/app/buscas/page.tsx": {
     "mtime": 1794278748.0,
@@ -264,10 +264,10 @@
     "semantic_hash": "483c948c5dedb207e014a190697e0335"
   },
   "frontend/src/app/dashboard/page.tsx": {
-    "mtime": 1794278748.0,
-    "seen": 1794369065.860599,
-    "ast_hash": "d766a7d4fd0c9cea7ffb8b0489b11cca",
-    "semantic_hash": "d766a7d4fd0c9cea7ffb8b0489b11cca"
+    "mtime": 1794370101.131263,
+    "seen": 1794370712.9638214,
+    "ast_hash": "7499240ff5bb8705feb8ed98d70cde91",
+    "semantic_hash": "7499240ff5bb8705feb8ed98d70cde91"
   },
   "frontend/src/app/layout.tsx": {
     "mtime": 1794278748.0,
@@ -294,10 +294,10 @@
     "semantic_hash": "bf67a42e1fb160c7bf1137e1bf9b6a93"
   },
   "frontend/src/components/shell.tsx": {
-    "mtime": 1794369363.893958,
-    "seen": 1794369380.6987677,
-    "ast_hash": "816f5dc10afdfb3284b0afe3746d2d85",
-    "semantic_hash": ""
+    "mtime": 1794369956.8570828,
+    "seen": 1794370712.9638214,
+    "ast_hash": "d3d304cc8acfdc2e17c73c2ae20d9370",
+    "semantic_hash": "d3d304cc8acfdc2e17c73c2ae20d9370"
   },
   "frontend/src/lib/api.ts": {
     "mtime": 1794278748.0,
@@ -364,41 +364,5 @@
     "seen": 1794369065.860599,
     "ast_hash": "ed53e84c35dbe5abd888e256615a6803",
     "semantic_hash": "ed53e84c35dbe5abd888e256615a6803"
-  },
-  "frontend/public/brand/logo-horizontal-negativo.svg": {
-    "mtime": 1794369362.321659,
-    "seen": 1794369380.6990917,
-    "ast_hash": "6b2ee207dac1b2b193f516227a13cb33",
-    "semantic_hash": ""
-  },
-  "frontend/public/brand/logo-horizontal-principal.svg": {
-    "mtime": 1794369362.311642,
-    "seen": 1794369380.6990917,
-    "ast_hash": "752c62ab928df376bad69be3f399cae0",
-    "semantic_hash": ""
-  },
-  "frontend/public/brand/simbolo-branco-laranja.svg": {
-    "mtime": 1794369362.3398879,
-    "seen": 1794369380.6990917,
-    "ast_hash": "58720ad3a37c868781e7f0dff0decd1d",
-    "semantic_hash": ""
-  },
-  "frontend/public/brand/simbolo-carvao-laranja.svg": {
-    "mtime": 1794369362.3313665,
-    "seen": 1794369380.6990917,
-    "ast_hash": "d63f34059ef5d58103a95484a98c41f6",
-    "semantic_hash": ""
-  },
-  "frontend/src/app/icon.svg": {
-    "mtime": 1794369362.3913689,
-    "seen": 1794369380.6990917,
-    "ast_hash": "d63f34059ef5d58103a95484a98c41f6",
-    "semantic_hash": ""
-  },
-  "package-lock.json": {
-    "mtime": 1794268889.2603838,
-    "seen": 1794369380.6990917,
-    "ast_hash": "a5b22352b390c5c76eb87a613ea27aa8",
-    "semantic_hash": ""
   }
 }
