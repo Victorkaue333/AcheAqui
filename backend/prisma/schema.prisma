@@ -32,6 +32,7 @@ model Search {
   technologies  String[]    @default([])
   intervalHours Int         @default(24)
   enabled       Boolean     @default(true)
+  runRequestedAt DateTime?  // "Executar agora": o worker roda e o backend limpa ao registrar a execução
   createdAt     DateTime    @default(now())
   updatedAt     DateTime    @updatedAt
   runs          SearchRun[]
@@ -42,6 +43,7 @@ model SearchRun {
   searchId   String
   search     Search    @relation(fields: [searchId], references: [id], onDelete: Cascade)
   status     String    @default("RUNNING")
+  source     String?   // fonte coletada nesta execução (jobspy_indeed, remotive, ...)
   found      Int       @default(0)
   error      String?
   startedAt  DateTime  @default(now())
@@ -61,6 +63,11 @@ model Job {
   sourceId     String?
   url          String          @unique
   salary       String?
+  seniority    String?
+  publishedAt  DateTime?
+  ignored      Boolean         @default(false)
+  fingerprint  String?         // título+empresa normalizados; duplicatas são marcadas, nunca apagadas
+  duplicateOfId String?
   createdAt    DateTime        @default(now())
   updatedAt    DateTime        @updatedAt
   applications Application[]
@@ -68,6 +75,7 @@ model Job {
   variants     ResumeVariant[]
 
   @@index([title, company])
+  @@index([fingerprint])
 }
 
 model JobMatch {
