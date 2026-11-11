@@ -99,3 +99,11 @@ Fontes têm termos e controles diferentes.
 Usar meios autorizados, limites por fonte e importação manual de fallback.
 ### Consequências
 Cobertura variável; nenhuma promessa de acesso irrestrito.
+
+## ADR-10 — Leitura de currículos PDF/DOCX no backend
+### Contexto
+FR-CV-01 exige importar PDF/DOCX. O backend é Next.js (Node 22) e não deve depender de serviço externo nem de IA para ler o arquivo.
+### Decisão
+Duas dependências no `backend/`: `unpdf` (pdf.js empacotado para Node, sem binários) para PDF e `mammoth` para DOCX. Tipo validado pelos primeiros bytes, limite `RESUME_MAX_BYTES` (padrão 5 MB), texto devolvido ao cliente sem persistir até a confirmação do usuário.
+### Consequências
+PDF escaneado (sem camada de texto) não é lido: a tela pede o texto colado. Layouts em colunas podem sair fora de ordem. Export do currículo adaptado continua em `.txt` até nova decisão.
