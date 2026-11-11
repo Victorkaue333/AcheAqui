@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 async function proxy(req:NextRequest,context:{params:Promise<{path:string[]}>}){
  const {path}=await context.params;
- const allowed=['profile','jobs','searches','stats'];
+ const allowed=['profile','jobs','searches','stats','matches'];
  if(path.length!==1||!allowed.includes(path[0]))return NextResponse.json({error:'Rota inválida'},{status:404});
  const upstream=new URL(`/api/${path[0]}`,process.env.BACKEND_INTERNAL_URL||'http://localhost:3001');
  upstream.search=req.nextUrl.search;
