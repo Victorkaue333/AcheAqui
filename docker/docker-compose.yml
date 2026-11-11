@@ -1,0 +1,64 @@
+# Rodar sempre a partir da raiz do repositório (o .env fica lá):
+#   npm run docker:up      (= docker compose --project-directory . -f docker/docker-compose.yml -f docker/docker-compose.override.yml up -d --build)
+#   npm run docker:down
+# Caminhos abaixo são relativos à raiz do repositório, não a esta pasta.
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: acheaqui
+      POSTGRES_USER: acheaqui
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Defina POSTGRES_PASSWORD no .env}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U acheaqui -d acheaqui"]
+      interval: 5s
+      timeout: 3s
+      retries: 15
+    restart: unless-stopped
+
+  backend:
+    image: acheaqui-app
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    command: sh -c 'cd backend && npx prisma migrate deploy && cd .. && npm run start -w backend'
+    environment:
+      DATABASE_URL: postgresql://acheaqui:${POSTGRES_PASSWORD}@postgres:5432/acheaqui?schema=public
+      API_TOKEN: ${API_TOKEN:?Defina API_TOKEN no .env}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    expose:
+      - '3001'
+    restart: unless-stopped
+
+  frontend:
+    # Mesma imagem do backend; só o comando muda.
+    image: acheaqui-app
+    command: npm run start -w frontend
+    environment:
+      BACKEND_INTERNAL_URL: http://backend:3001
+      API_TOKEN: ${API_TOKEN:?Defina API_TOKEN no .env}
+    ports:
+      - '127.0.0.1:3000:3000'
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+  worker:
+    # Coletor Python (JobSpy/Indeed). Opcional: só sobe com --profile worker.
+    profiles: ["worker"]
+    build:
+      context: ./python
+      dockerfile: ../docker/worker.Dockerfile
+    environment:
+      BACKEND_INTERNAL_URL: http://backend:3001
+      API_TOKEN: ${API_TOKEN:?Defina API_TOKEN no .env}
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+volumes:
+  postgres_data:

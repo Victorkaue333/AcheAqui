@@ -1,0 +1,8 @@
+# Desenvolvimento local: publica o Postgres só no loopback para rodar
+# backend/frontend/worker fora do Docker (DATABASE_URL=...@localhost:5432).
+# Como o compose não está na raiz, este arquivo precisa ser passado com -f
+# (os scripts npm docker:* já fazem isso).
+services:
+  postgres:
+    ports:
+      - '127.0.0.1:5432:5432'
